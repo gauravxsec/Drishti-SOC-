@@ -1,0 +1,15 @@
+title: Linux Log Files Deleted or Cleared
+id: DS-009
+description: A sudo command deleted or emptied files in /var/log.
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    event_type: sudo_command
+    command_line|re: '(rm|truncate|shred).*/var/log'
+  condition: selection
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1070.002

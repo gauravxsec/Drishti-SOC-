@@ -1,0 +1,13 @@
+title: User Added to Admin Group
+id: DS-003
+description: A user was added to the sudo (Linux) or Administrators (Windows) group.
+logsource:
+  product: any
+detection:
+  selection:
+    event_type: user_added_to_admin
+  condition: selection
+level: high
+tags:
+  - attack.persistence
+  - attack.t1098

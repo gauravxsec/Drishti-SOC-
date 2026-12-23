@@ -1,0 +1,22 @@
+title: Local Account Discovery (net user / net localgroup)
+id: DS-007
+description: Commands that list local users or the Administrators group.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    event_type: process_start
+    process|endswith:
+      - net.exe
+      - net1.exe
+    command_line|contains:
+      - ' user'
+      - ' localgroup'
+  filter:
+    command_line|contains: ' /add'
+  condition: selection and not filter
+level: low
+tags:
+  - attack.discovery
+  - attack.t1087.001

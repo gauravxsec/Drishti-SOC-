@@ -1,0 +1,18 @@
+title: File Download with certutil
+id: DS-010
+description: certutil was used to download a file from the internet (a known attacker trick).
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    event_type: process_start
+    process|endswith: certutil.exe
+    command_line|contains:
+      - urlcache
+      - verifyctl
+  condition: selection
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1105

@@ -1,0 +1,15 @@
+title: User Discovery Command (whoami)
+id: DS-006
+description: whoami was run. Attackers run it right after getting access to see who they are.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    event_type: process_start
+    process|endswith: whoami.exe
+  condition: selection
+level: low
+tags:
+  - attack.discovery
+  - attack.t1033

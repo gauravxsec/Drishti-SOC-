@@ -1,0 +1,15 @@
+title: New Local User Created (Linux)
+id: DS-001
+description: A new user account was created on a Linux system (useradd). Attackers create accounts to keep access.
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    os: linux
+    event_type: user_created
+  condition: selection
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136.001

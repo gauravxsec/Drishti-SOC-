@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+data/*.db
+data/*.joblib
+data/*.pdf
+data/feodo_blocklist.txt
+local_config.py

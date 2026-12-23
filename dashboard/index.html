@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- Drishti SOC dashboard - Owner: Kashish (Dashboard & Reporting Lead) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drishti SOC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="eye">&#9673;</span>
+      <div>
+        <h1>DRISHTI SOC</h1>
+        <p>Security Operations Center</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="status" class="status ok">&#9679; LIVE</span>
+      <span id="clock"></span>
+      <button id="redButton" class="red-button" title="Start the demo attack on the lab VMs">RED BUTTON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Row 1: numbers -->
+    <section class="cards">
+      <div class="card"><h3>Events (last 5 min)</h3><p id="kpiEvents">0</p></div>
+      <div class="card"><h3>Total Alerts</h3><p id="kpiAlerts">0</p></div>
+      <div class="card"><h3>Open Incidents</h3><p id="kpiIncidents">0</p></div>
+      <div class="card critical"><h3>Critical Alerts</h3><p id="kpiCritical">0</p></div>
+    </section>
+
+    <!-- Row 2: charts -->
+    <section class="row">
+      <div class="panel wide"><h2>Alerts per minute (last hour)</h2><div class="chart-box"><canvas id="timelineChart"></canvas></div></div>
+      <div class="panel"><h2>Alerts by severity</h2><div class="chart-box"><canvas id="severityChart"></canvas></div></div>
+    </section>
+
+    <!-- Row 3: live alerts -->
+    <section class="panel">
+      <h2>Live Alerts</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Severity</th><th>Alert</th><th>Host</th><th>Source IP</th><th>MITRE</th><th>IT Act</th></tr></thead>
+        <tbody id="alertsBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Row 4: MITRE heatmap + incidents -->
+    <section class="row">
+      <div class="panel wide"><h2>MITRE ATT&amp;CK Coverage</h2><div id="heatmap" class="heatmap"></div></div>
+      <div class="panel">
+        <h2>Incidents</h2>
+        <ul id="incidentList" class="incidents"></ul>
+        <h2 style="margin-top:16px">Monitored Hosts</h2>
+        <ul id="hostList" class="hosts"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pop-up window for one incident -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">&times;</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalInfo"></p>
+      <h3>Attack Timeline</h3>
+      <ol id="modalTimeline" class="timeline"></ol>
+      <div class="modal-actions">
+        <a id="reportLink" class="btn" href="#">Download Incident Report (PDF)</a>
+        <button id="closeIncidentBtn" class="btn grey">Mark as Closed</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+title: Connection to Suspicious Port 4444
+id: DS-014
+description: A network connection to port 4444, the default port of many hacking tools (e.g. Metasploit).
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    event_type: network_connection
+    dst_port:
+      - '4444'
+      - '1337'
+      - '31337'
+  condition: selection
+level: medium
+tags:
+  - attack.command_and_control
+  - attack.t1571

@@ -1,0 +1,16 @@
+title: Scheduled Task Created
+id: DS-011
+description: A scheduled task was created with schtasks. Attackers use tasks to run code again later.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    event_type: process_start
+    process|endswith: schtasks.exe
+    command_line|contains: /create
+  condition: selection
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.005

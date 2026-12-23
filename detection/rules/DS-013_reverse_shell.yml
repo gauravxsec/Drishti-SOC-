@@ -1,0 +1,15 @@
+title: Reverse Shell Command
+id: DS-013
+description: A command that opens a remote shell back to an attacker (netcat or bash /dev/tcp).
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    event_type: sudo_command
+    command_line|re: '(nc|ncat|netcat).*-e |/dev/tcp/|bash -i'
+  condition: selection
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.004

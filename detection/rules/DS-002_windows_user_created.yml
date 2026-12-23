@@ -1,0 +1,15 @@
+title: New Local User Created (Windows)
+id: DS-002
+description: Windows Security event 4720 - a user account was created.
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    os: windows
+    event_type: user_created
+  condition: selection
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136.001

@@ -1,0 +1,21 @@
+# Drishti SOC - start the Linux agent automatically when the Ubuntu VM boots
+# Owner: Mohammad (Lab & Collection Lead)
+# Install:
+#   sudo cp agents/drishti-agent.service /etc/systemd/system/
+#   sudo nano /etc/systemd/system/drishti-agent.service   (replace SERVER-IP)
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now drishti-agent
+# Check:  sudo systemctl status drishti-agent      Logs:  sudo journalctl -u drishti-agent -f
+[Unit]
+Description=Drishti SOC Linux log agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/drishti-soc/agents/linux_agent.py --server http://SERVER-IP:8000
+Restart=always
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target

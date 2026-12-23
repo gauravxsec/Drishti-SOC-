@@ -1,0 +1,2 @@
+# Our own blocklist - one IP per line.
+# For the demo, put the Kali attacker VM's IP here to show a threat-intel hit.
